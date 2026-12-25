@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.eclipseninja.launcher'
+  compileSdk 34
+  def chave = System.getenv('KEYSTORE_FILE')
+  if (chave) {
+    signingConfigs { release {
+      storeFile file(chave); storePassword System.getenv('SENHA_KEYSTORE')
+      keyAlias System.getenv('ALIAS'); keyPassword System.getenv('SENHA_CHAVE')
+    } }
+    buildTypes { release { signingConfig signingConfigs.release } }
+  }
+  defaultConfig { applicationId 'com.eclipseninja.launcher'; minSdk 26; targetSdk 34; versionCode 10; versionName '1.8' }
+}
